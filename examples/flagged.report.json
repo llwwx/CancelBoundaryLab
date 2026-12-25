@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "events": 4,
+    "violations": 1,
+    "during_cancel": 0,
+    "late_effects": 1,
+    "inflight": 0
+  },
+  "details": {
+    "violations": [
+      {
+        "task": "a",
+        "seq": 3,
+        "reason": "effect_after_boundary"
+      }
+    ],
+    "during_cancel": [],
+    "late_effects": [
+      {
+        "task": "a",
+        "seq": 3,
+        "effect_id": "e1",
+        "boundary": "acknowledged"
+      }
+    ],
+    "inflight": []
+  }
+}

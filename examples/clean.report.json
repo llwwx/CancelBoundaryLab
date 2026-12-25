@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "events": 4,
+    "violations": 0,
+    "during_cancel": 1,
+    "late_effects": 0,
+    "inflight": 0
+  },
+  "details": {
+    "violations": [],
+    "during_cancel": [
+      {
+        "task": "a",
+        "seq": 2,
+        "effect_id": "e1"
+      }
+    ],
+    "late_effects": [],
+    "inflight": []
+  }
+}

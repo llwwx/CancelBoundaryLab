@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "seq": 0,
+      "task": "a",
+      "kind": "start"
+    },
+    {
+      "seq": 1,
+      "task": "a",
+      "kind": "cancel_request"
+    },
+    {
+      "seq": 2,
+      "task": "a",
+      "kind": "cancel_ack"
+    },
+    {
+      "seq": 3,
+      "task": "a",
+      "kind": "effect",
+      "effect_id": "e1"
+    }
+  ]
+}
