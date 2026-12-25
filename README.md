@@ -1,31 +1,52 @@
-# CancelBoundaryLab
+<div align="center">
+
+<img src="assets/banner.svg" alt="CancelBoundaryLab · Locate side effects committed after a cancellation acknowledgement." width="100%">
 
 **Locate side effects committed after a cancellation acknowledgement.**
 
-![Actual fixture results](assets/demo.svg)
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
-[中文说明](README.zh-CN.md) · [Input examples](examples/) · [Tests](tests/) · [License](LICENSE)
+**English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/CancelBoundaryLab/actions/workflows/ci.yml)
 
-## Why
+[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
-Replay each task's monotonic event sequence and enforce start, optional cancel request, acknowledgement, effect commits, and completion. Distinguish effects between request and acknowledgement from effects after acknowledgement; report in-flight work rather than claiming rollback.
+</div>
+
+## Why CancelBoundaryLab?
+
+- A cancellation request races a write.
+- A commit follows acknowledgement.
+- A task repeats an effect ID.
+
+<img src="assets/concept.svg" alt="Compare clean and flagged examples · late_effects" width="100%">
 
 ## Quick start
 
-Python 3.11+, no runtime dependencies, GPU, API keys, or network calls.
+Run the script directly from the checkout with **Python 3.11+**. The runtime uses only the standard library.
 
 ```bash
+python cancelboundarylab.py examples/clean.json
 python -m pip install .
-cancelboundarylab examples/clean.json
-cancelboundarylab examples/flagged.json --json
+cancelboundarylab examples/clean.json --json
 ```
 
-Or run without installing: `python cancelboundarylab.py examples/clean.json`.
+The next command intentionally exits with code 1. Inspect the report to see why the example needs review.
 
-## Input contract
+```bash
+cancelboundarylab examples/flagged.json
+```
 
-events globally ordered by strictly increasing seq; each {task,kind=start/cancel_request/cancel_ack/effect/finish}; effect requires unique effect_id per task. allow_inflight boolean optional. See [clean](examples/clean.json) and [flagged](examples/flagged.json).
-The analysis API returns a JSON-serializable report with `schema_version`, `ok`, `summary`, and `details`.
+<img src="assets/demo.svg" alt="CancelBoundaryLab terminal output for both fixtures, exit codes 0 and 1" width="100%">
+
+## How it works
+
+Replay each task's monotonic event sequence and enforce start, optional cancel request, acknowledgement, effect commits, and completion. Distinguish effects between request and acknowledgement from effects after acknowledgement; report in-flight work rather than claiming rollback.
+
+## Integration
+
+### A single change that triggers review
+
+Modify the passing example in memory. The original file stays intact.
 
 ```python
 import json
@@ -33,52 +54,94 @@ from pathlib import Path
 from cancelboundarylab import analyze
 
 path = Path("examples/clean.json")
-result = analyze(json.loads(path.read_text(encoding="utf-8")), path.parent)
-print(result["summary"])
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["events"][3]["kind"] = "start"
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
 ```
 
-## Real outputs (synthetic inputs)
+Expected summary
 
-### Clean fixture
-
-```text
-events: 4
-violations: 0
-during_cancel: 1
-late_effects: 0
-inflight: 0
-exit: 0
-```
-### Flagged fixture
-
-```text
-events: 4
-violations: 1
-during_cancel: 0
-late_effects: 1
-inflight: 0
-exit: 1
+```json
+{
+  "events": 4,
+  "violations": 1,
+  "during_cancel": 1,
+  "late_effects": 0,
+  "inflight": 1
+}
 ```
 
+### CI check
 
-Exit codes: **0** means policy passed, **1** means valid input flagged a policy failure, **2** means invalid input.
-Use `--json` for automation; reports are also committed in `examples/`.
-
-## Limits
-
-Only observes committed effects in complete trustworthy logs. Effects before acknowledgement are not automatically rolled back. Acknowledgement is an explicit guarantee against subsequent commits in this declared protocol.
-
-## Development
+After installation, use a passing fixture for the job and save the JSON for inspection. Replace the path with your input to enforce the same check.
 
 ```bash
-python -m unittest discover -s tests -v
-python -m pip install build
-python -m build
+cancelboundarylab examples/clean.json --json > report.json
 ```
 
-The workflow tests Linux, Windows, and macOS after installing a built wheel. See [CONTRIBUTING](CONTRIBUTING.md).
-No remote services or physical devices are required. Licensed 0BSD.
+## Input and output
+
+events globally ordered by strictly increasing seq; each {task,kind=start/cancel_request/cancel_ack/effect/finish}; effect requires unique effect_id per task. allow_inflight boolean optional.
+
+The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
+
+| Input field | clean | flagged |
+| --- | --- | --- |
+| `events` | array (4) | array (4) |
+
+The report contains `schema_version`, a boolean `ok`, measures in `summary` and supporting evidence in `details`.
+
+| Summary field | clean | flagged |
+| --- | --- | --- |
+| `events` | `4` | `4` |
+| `violations` | `0` | `1` |
+| `during_cancel` | `1` | `0` |
+| `late_effects` | `0` | `1` |
+| `inflight` | `0` | `0` |
+
+[clean.report.json](examples/clean.report.json) · [flagged.report.json](examples/flagged.report.json)
+
+## CLI reference
+
+```text
+cancelboundarylab [-h] [--version] [--json] input
+```
+
+Use `--json` for structured output, `--version` for the installed version and `-h` for help.
+
+| Exit | Meaning |
+| ---: | --- |
+| 0 | The input passed the configured check. |
+| 1 | A valid input needs review. Inspect `details`. |
+| 2 | Usage or input error. Read stderr before retrying. |
+
+## Scope and limits
+
+Only observes committed effects in complete trustworthy logs. Effects before acknowledgement are not automatically rolled back. Acknowledgement is an explicit guarantee against subsequent commits in this declared protocol.
 
 ## Related work
 
 Python's [asyncio cancellation](https://docs.python.org/3/library/asyncio-task.html) operates on coroutine control flow. This checker specifically tests the declared effect-commit boundary; cancelling a task alone does not establish that a remote side effect was rolled back.
+
+## Development
+
+The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
+
+```bash
+python -m pip install build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m build
+python -m pip install dist/*.whl
+python -m unittest discover -s tests -v
+python tools/check_release.py
+```
+
+[Tests](tests/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+## License
+
+[Zero-Clause BSD (0BSD)](LICENSE)
