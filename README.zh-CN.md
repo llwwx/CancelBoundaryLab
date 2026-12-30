@@ -12,6 +12,24 @@
 
 </div>
 
+## 一分钟上手 · 取消确认到得太晚
+
+任务 A 在序号 1 请求取消，任务 B 在 2 启动，A 在 3 才确认。设置 `max_ack_gap: 1` 时，即使 A 没有越界副作用，确认间隔也已超限。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python cancelboundarylab.py examples/ack_deadline.json --json
+```
+
+[完整输入](examples/ack_deadline.json) · [完整报告](examples/ack_deadline.report.json) · 退出码 `1` · `details.ack_windows`
+
+```json
+[{"task": "a", "request_seq": 1, "observed_seq": 3, "gap": 2, "outcome": "acknowledged"}]
+```
+
+`max_ack_gap` 是允许的最大序号差（0 至 10¹² 的整数，含边界）。其他任务和跳过的序号都计入，不能据此推算实际耗时。没有确认就结束会单独报错。未决请求以最后观测到的序号计算间隔。`allow_inflight` 允许任务未结束，仍会检查超时。省略该字段时保留原副作用边界检查。
+
 ## 为什么用 CancelBoundaryLab
 
 - 取消请求与写入同时发生。

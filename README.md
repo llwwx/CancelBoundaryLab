@@ -12,6 +12,24 @@
 
 </div>
 
+## One minute · An acknowledgement arrives too late
+
+Task A requests cancellation at sequence 1. Task B starts at 2, then A acknowledges at 3. With `max_ack_gap: 1` the allowed gap is exceeded even though A produced no late effect.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python cancelboundarylab.py examples/ack_deadline.json --json
+```
+
+[Input](examples/ack_deadline.json) · [Full report](examples/ack_deadline.report.json) · Exit `1` · `details.ack_windows`
+
+```json
+[{"task": "a", "request_seq": 1, "observed_seq": 3, "gap": 2, "outcome": "acknowledged"}]
+```
+
+`max_ack_gap` is an inclusive sequence-number difference (integer 0–10¹²), not elapsed time. Gaps include other tasks and skipped sequence numbers. A finish without acknowledgement is a separate violation. Pending requests use the final observed sequence. `allow_inflight` can excuse an unfinished task but cannot excuse an overdue request. Omit the field for the original effect-boundary checks.
+
 ## Why CancelBoundaryLab?
 
 - A cancellation request races a write.

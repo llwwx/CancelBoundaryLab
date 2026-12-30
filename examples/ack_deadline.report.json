@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "events": 5,
+    "violations": 1,
+    "during_cancel": 0,
+    "late_effects": 0,
+    "inflight": 0,
+    "overdue_acks": 1
+  },
+  "details": {
+    "violations": [
+      {
+        "task": "a",
+        "seq": 3,
+        "reason": "ack_deadline_missed"
+      }
+    ],
+    "during_cancel": [],
+    "late_effects": [],
+    "inflight": [],
+    "ack_windows": [
+      {
+        "task": "a",
+        "request_seq": 1,
+        "observed_seq": 3,
+        "gap": 2,
+        "outcome": "acknowledged"
+      }
+    ]
+  }
+}

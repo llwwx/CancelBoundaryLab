@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Locate side effects committed after a cancellation acknowledgement."""
 
 from __future__ import annotations
 
@@ -51,7 +51,22 @@ PROJECT = "CancelBoundaryLab"
 TAGLINE = "Locate side effects committed after a cancellation acknowledgement."
 
 
+def _ack_window(task, start, end, outcome, limit):
+    """Sequence distance includes events from other tasks in this ordered stream."""
+    gap = end - start
+    reason = None
+    if outcome == "finished":
+        reason = "finish_without_ack"
+    elif gap > limit:
+        reason = "ack_deadline_missed"
+    item = {"task": task, "request_seq": start, "observed_seq": end, "gap": gap, "outcome": outcome}
+    return item, reason
+
+
 def analyze(data, base_dir):
+    deadline = integer(data["max_ack_gap"], 0, 10**12) if "max_ack_gap" in data else None
+    pending = {}
+    windows = []
     state = {}
     last = -1
     violations = []
@@ -99,6 +114,8 @@ def analyze(data, base_dir):
                 err = "invalid_cancel_request"
             else:
                 state[k] = "requested"
+                if deadline is not None:
+                    pending[k] = s
         elif kind == "cancel_ack":
             if cur != "requested":
                 err = "ack_without_request"
@@ -109,12 +126,20 @@ def analyze(data, base_dir):
                 err = "duplicate_finish"
             else:
                 state[k] = "finished"
+        if not err and k in pending and kind in ("finish", "cancel_ack"):
+            item, err = _ack_window(k, pending.pop(k), s, state[k], deadline)
+            windows.append(item)
         if err:
             violations.append({"task": k, "seq": s, "reason": err})
     if not count:
         raise ValueError("need events")
     inflight = sorted(k for k, v in state.items() if v in ("running", "requested"))
-    return report(
+    for task, start in pending.items():
+        item, reason = _ack_window(task, start, last, "pending", deadline)
+        windows.append(item)
+        if reason:
+            violations.append({"task": task, "seq": last, "reason": reason})
+    result = report(
         not violations and (allow or not inflight),
         {
             "events": count,
@@ -130,6 +155,13 @@ def analyze(data, base_dir):
             "inflight": inflight,
         },
     )
+
+    if deadline is not None:
+        result["details"]["ack_windows"] = windows
+        result["summary"]["overdue_acks"] = sum(
+            v["reason"] == "ack_deadline_missed" for v in violations
+        )
+    return result
 
 
 def main(argv=None):
@@ -148,7 +180,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

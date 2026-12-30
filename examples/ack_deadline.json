@@ -1,0 +1,30 @@
+{
+  "events": [
+    {
+      "seq": 0,
+      "task": "a",
+      "kind": "start"
+    },
+    {
+      "seq": 1,
+      "task": "a",
+      "kind": "cancel_request"
+    },
+    {
+      "seq": 2,
+      "task": "b",
+      "kind": "start"
+    },
+    {
+      "seq": 3,
+      "task": "a",
+      "kind": "cancel_ack"
+    },
+    {
+      "seq": 4,
+      "task": "b",
+      "kind": "finish"
+    }
+  ],
+  "max_ack_gap": 1
+}
