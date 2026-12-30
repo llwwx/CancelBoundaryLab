@@ -1,37 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>CancelBoundaryLab · A cancellation request races a write.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">A cancellation request races a write.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">late_effects</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">during_cancel</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">late_effects</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">during_cancel</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">Task b starts between task a’s request and its late acknowledgement</title>
+<desc id="desc">The deadline uses sequence positions. Here ¤3 − 1 = 2¤, which is larger than ¤max_ack_gap: 1¤. Acknowledged and on time are separate checks.</desc>
+<rect x="0" y="0" width="960" height="352" rx="0" fill="#f6f3fa"/>
+<text x="43" y="39" font-size="17" fill="#5a4788" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">TASK</text>
+<text x="172" y="42" font-size="20" fill="#20192d" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">0</text>
+<path d="M172 57L172 310" fill="none" stroke="#5a4788" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.22" stroke-dasharray="3 6"/>
+<text x="345" y="42" font-size="20" fill="#20192d" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">1</text>
+<path d="M345 57L345 310" fill="none" stroke="#5a4788" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.22" stroke-dasharray="3 6"/>
+<text x="518" y="42" font-size="20" fill="#20192d" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">2</text>
+<path d="M518 57L518 310" fill="none" stroke="#5a4788" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.22" stroke-dasharray="3 6"/>
+<text x="691" y="42" font-size="20" fill="#20192d" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">3</text>
+<path d="M691 57L691 310" fill="none" stroke="#5a4788" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.22" stroke-dasharray="3 6"/>
+<text x="864" y="42" font-size="20" fill="#20192d" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">4</text>
+<path d="M864 57L864 310" fill="none" stroke="#5a4788" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.22" stroke-dasharray="3 6"/>
+<rect x="345" y="78" width="173" height="94" rx="5" fill="#aebcff" opacity="0.28"/>
+<rect x="518" y="78" width="173" height="94" rx="5" fill="#ffa58b" opacity="0.42"/>
+<text x="62" y="142" font-size="24" fill="#20192d" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">a</text>
+<path d="M135 134L896 134" fill="none" stroke="#5a4788" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.4"/>
+<text x="62" y="255" font-size="24" fill="#20192d" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">b</text>
+<path d="M135 247L896 247" fill="none" stroke="#5a4788" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.4"/>
+<circle cx="172" cy="134" r="12" fill="#5a4788" stroke="#faf4ff" stroke-width="2"/>
+<text x="172" y="104" font-size="18" fill="#20192d" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">start</text>
+<circle cx="345" cy="134" r="12" fill="#5a4788" stroke="#faf4ff" stroke-width="2"/>
+<text x="345" y="104" font-size="18" fill="#20192d" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">cancel_request</text>
+<circle cx="518" cy="247" r="12" fill="#5a4788" stroke="#faf4ff" stroke-width="2"/>
+<text x="518" y="217" font-size="18" fill="#20192d" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">start</text>
+<circle cx="691" cy="134" r="12" fill="#b5432c" stroke="#faf4ff" stroke-width="2"/>
+<text x="691" y="104" font-size="18" fill="#20192d" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">cancel_ack</text>
+<circle cx="864" cy="247" r="12" fill="#5a4788" stroke="#faf4ff" stroke-width="2"/>
+<text x="864" y="217" font-size="18" fill="#20192d" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">finish</text>
+<path d="M518 68L518 172" fill="none" stroke="#9d4022" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text x="518" y="186" font-size="17" fill="#9d4022" font-weight="700" text-anchor="middle">Deadline</text>
+<text x="48" y="324" font-size="17" fill="#5a4788" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">GAP</text>
+<text x="171" y="324" font-size="20" fill="#20192d" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">3 − 1 = 2</text>
+<text style="white-space:pre" x="910" y="324" font-size="18" fill="#9d4022" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">LIMIT  1</text>
 </svg>

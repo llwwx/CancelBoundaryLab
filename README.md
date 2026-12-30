@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="CancelBoundaryLab · Locate side effects committed after a cancellation acknowledgement." width="100%">
+<img src="assets/banner.svg" alt="CancelBoundaryLab · Task b starts between task a’s request and its late acknowledgement" width="100%">
 
-**Locate side effects committed after a cancellation acknowledgement.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Audit cancellation traces for late effects and acknowledgements that miss a global sequence deadline.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/CancelBoundaryLab/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+A clean shutdown log can still hide a slow cancellation. Read **the whole event order**, including other tasks, before declaring the acknowledgement on time.
 
 ## One minute · An acknowledgement arrives too late
 
@@ -30,13 +30,17 @@ python cancelboundarylab.py examples/ack_deadline.json --json
 
 `max_ack_gap` is an inclusive sequence-number difference (integer 0–10¹²), not elapsed time. Gaps include other tasks and skipped sequence numbers. A finish without acknowledgement is a separate violation. Pending requests use the final observed sequence. `allow_inflight` can excuse an unfinished task but cannot excuse an overdue request. Omit the field for the original effect-boundary checks.
 
+<img src="assets/demo.svg" alt="ack_deadline.json · CancelBoundaryLab terminal output and exit 1" width="100%">
+
 ## Why CancelBoundaryLab?
 
 - A cancellation request races a write.
 - A commit follows acknowledgement.
 - A task repeats an effect ID.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · late_effects" width="100%">
+<img src="assets/concept.svg" alt="Task b starts between task a’s request and its late acknowledgement" width="100%">
+
+The deadline uses sequence positions. Here `3 − 1 = 2`, which is larger than `max_ack_gap: 1`. Acknowledged and on time are separate checks.
 
 ## Quick start
 
@@ -53,8 +57,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 cancelboundarylab examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="CancelBoundaryLab terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -145,6 +147,8 @@ This check relies on a complete, trustworthy commit log and a protocol that prom
 Python’s [asyncio cancellation](https://docs.python.org/3/library/asyncio-task.html) affects coroutine control flow. Cancelling a task alone cannot establish whether a remote write was rolled back.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

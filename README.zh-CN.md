@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="CancelBoundaryLab · 取消请求、取消确认及实际提交副作用的事件边界检查" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="CancelBoundaryLab · 任务 a 请求取消后，任务 b 先启动，a 才确认" width="100%">
 
-**取消请求、取消确认及实际提交副作用的事件边界检查**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**检查取消事件轨迹，找出取消后的迟到副作用和超过全局序号期限的确认。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/CancelBoundaryLab/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+没有迟到副作用的日志也可能隐藏取消延迟。必须把其他任务的事件纳入**同一序号轴**，才能判断确认是否及时。
 
 ## 一分钟上手 · 取消确认到得太晚
 
@@ -30,13 +30,17 @@ python cancelboundarylab.py examples/ack_deadline.json --json
 
 `max_ack_gap` 是允许的最大序号差（0 至 10¹² 的整数，含边界）。其他任务和跳过的序号都计入，不能据此推算实际耗时。没有确认就结束会单独报错。未决请求以最后观测到的序号计算间隔。`allow_inflight` 允许任务未结束，仍会检查超时。省略该字段时保留原副作用边界检查。
 
+<img src="assets/demo.zh-CN.svg" alt="ack_deadline.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 CancelBoundaryLab
 
 - 取消请求与写入同时发生。
 - 确认取消后仍有提交。
 - 同一任务重复使用副作用编号。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · late_effects" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="任务 a 请求取消后，任务 b 先启动，a 才确认" width="100%">
+
+期限计量单位是序号。此处 `3 − 1 = 2`，超过 `max_ack_gap: 1`。收到确认和按时收到确认是两项不同的检查。
 
 ## 快速开始
 
@@ -53,8 +57,6 @@ cancelboundarylab examples/clean.json --json
 ```bash
 cancelboundarylab examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="CancelBoundaryLab 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -145,6 +147,8 @@ cancelboundarylab [-h] [--version] [--json] input
 Python 的 [asyncio 取消机制](https://docs.python.org/3/library/asyncio-task.html) 影响协程控制流。仅凭任务被取消，无法判断远端写入是否已回滚。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

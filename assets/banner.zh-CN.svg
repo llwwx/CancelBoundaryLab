@@ -1,27 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>CancelBoundaryLab · 取消请求、取消确认及实际提交副作用的事件边界检查</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ffb889" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ffb889" text-anchor="start">Agent 与 Harness</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="46.9" font-weight="700" fill="#eff6ff" text-anchor="start">CancelBoundaryLab</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">取消请求、取消确认及实际提交副作用的事件边界检查</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ffb889"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">late_effects</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">CancelBoundaryLab</title>
+<desc id="desc">检查取消事件轨迹，找出取消后的迟到副作用和超过全局序号期限的确认。</desc>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#20192d"/>
+<circle cx="184" cy="141" r="45" fill="none" stroke="#a092b8" stroke-width="1.3" opacity="0.27"/>
+<circle cx="184" cy="141" r="76" fill="none" stroke="#a092b8" stroke-width="1.3" opacity="0.27"/>
+<circle cx="184" cy="141" r="107" fill="none" stroke="#a092b8" stroke-width="1.3" opacity="0.27"/>
+<circle cx="184" cy="141" r="138" fill="none" stroke="#a092b8" stroke-width="1.3" opacity="0.27"/>
+<path d="M291 141L301 141" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M290.08 154.97L294.05 155.49" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M287.35 168.69L291.22 169.73" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M282.86 181.95L286.55 183.48" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M276.66 194.5L285.32 199.5" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M268.89 206.14L272.06 208.57" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M259.66 216.66L262.49 219.49" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M249.14 225.89L251.57 229.06" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M237.5 233.66L242.5 242.32" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M224.95 239.86L226.48 243.55" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M211.69 244.35L212.73 248.22" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M197.97 247.08L198.49 251.05" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M184 248L184 258" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M170.03 247.08L169.51 251.05" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M156.31 244.35L155.27 248.22" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M143.05 239.86L141.52 243.55" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M130.5 233.66L125.5 242.32" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M118.86 225.89L116.43 229.06" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M108.34 216.66L105.51 219.49" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M99.11 206.14L95.94 208.57" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M91.34 194.5L82.68 199.5" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M85.14 181.95L81.45 183.48" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M80.65 168.69L76.78 169.73" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M77.92 154.97L73.95 155.49" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M77 141L67 141" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M77.92 127.03L73.95 126.51" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M80.65 113.31L76.78 112.27" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M85.14 100.05L81.45 98.52" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M91.34 87.5L82.68 82.5" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M99.11 75.86L95.94 73.43" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M108.34 65.34L105.51 62.51" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M118.86 56.11L116.43 52.94" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M130.5 48.34L125.5 39.68" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M143.05 42.14L141.52 38.45" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M156.31 37.65L155.27 33.78" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M170.03 34.92L169.51 30.95" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M184 34L184 24" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M197.97 34.92L198.49 30.95" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M211.69 37.65L212.73 33.78" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M224.95 42.14L226.48 38.45" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M237.5 48.34L242.5 39.68" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M249.14 56.11L251.57 52.94" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M259.66 65.34L262.49 62.51" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M268.89 75.86L272.06 73.43" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M276.66 87.5L285.32 82.5" fill="none" stroke="#aebcff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M282.86 100.05L286.55 98.52" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M287.35 113.31L291.22 112.27" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M290.08 127.03L294.05 126.51" fill="none" stroke="#aebcff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<path d="M184 53A88 88 0 0 1 184 229" fill="none" stroke="#aebcff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M184 229A88 88 0 0 1 121.77 78.77" fill="none" stroke="#ffa58b" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="184" y="158" font-size="53" fill="#ffa58b" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">+2</text>
+<text x="367" y="64" font-size="15" fill="#aebcff" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="0.9">全局事件序号</text>
+<text x="365" y="140" font-size="51" fill="#faf4ff" font-weight="700" letter-spacing="-1.4">CancelBoundaryLab</text>
+<text x="370" y="192" font-size="27" fill="#ffa58b" font-weight="500" font-family="Georgia,'Times New Roman','Songti SC','SimSun',serif">已收到确认，晚了一个序号。</text>
 </svg>
