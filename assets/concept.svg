@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
 <title id="title">Task b starts between task a’s request and its late acknowledgement</title>
-<desc id="desc">The deadline uses sequence positions. Here ¤3 − 1 = 2¤, which is larger than ¤max_ack_gap: 1¤. Acknowledged and on time are separate checks.</desc>
+<desc id="desc">The deadline uses sequence positions. Here 3 − 1 = 2, which is larger than max_ack_gap: 1. Acknowledged and on time are separate checks.</desc>
 <rect x="0" y="0" width="960" height="352" rx="0" fill="#f6f3fa"/>
 <text x="43" y="39" font-size="17" fill="#5a4788" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">TASK</text>
 <text x="172" y="42" font-size="20" fill="#20192d" font-weight="600" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">0</text>
