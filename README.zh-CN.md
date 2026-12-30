@@ -58,7 +58,7 @@ cancelboundarylab examples/flagged.json
 
 ## 工作原理
 
-events 以严格递增的 seq 排序，每项含 task 与 kind，effect 还要给出任务内唯一的 effect_id。区分请求、确认及其前后的副作用。allow_inflight 控制是否允许尚未结束的任务。
+按全局事件顺序从 `start` 开始回放每个任务。`cancel_request` 之后、`cancel_ack` 之前提交的副作用单独记录。确认或 `finish` 之后再提交属于违规。到日志结尾还在运行或等待确认的任务列为进行中。
 
 ## 集成示例
 
@@ -102,7 +102,7 @@ cancelboundarylab examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`events` 列表不得为空。全局序号 `seq` 为 0 至 10¹² 的严格递增整数，`task` 为非空字符串。`kind` 可取 `start`、`cancel_request`、`cancel_ack`、`effect` 或 `finish`。每个 `effect` 需有任务内唯一的非空字符串 `effect_id`。默认存在进行中的任务就会失败，可用 `allow_inflight` 设为 `true` 放宽此项限制。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -138,7 +138,11 @@ cancelboundarylab [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-结论依赖日志完整性，工具不会回滚写入。
+检查依赖完整可信的提交日志，并假定协议明确承诺确认后不再提交。之前的副作用可能保留，工具不会执行回滚。
+
+## 相关机制
+
+Python 的 [asyncio 取消机制](https://docs.python.org/3/library/asyncio-task.html) 影响协程控制流。仅凭任务被取消，无法判断远端写入是否已回滚。
 
 ## 开发验证
 

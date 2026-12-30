@@ -58,7 +58,7 @@ cancelboundarylab examples/flagged.json
 
 ## How it works
 
-Replay each task's monotonic event sequence and enforce start, optional cancel request, acknowledgement, effect commits, and completion. Distinguish effects between request and acknowledgement from effects after acknowledgement; report in-flight work rather than claiming rollback.
+Replay each task from `start` in global event order. A commit after `cancel_request` and before `cancel_ack` is recorded separately. An effect after acknowledgement or `finish` violates the protocol. Tasks still running or awaiting acknowledgement at the end are in flight.
 
 ## Integration
 
@@ -102,7 +102,7 @@ cancelboundarylab examples/clean.json --json > report.json
 
 ## Input and output
 
-events globally ordered by strictly increasing seq; each {task,kind=start/cancel_request/cancel_ack/effect/finish}; effect requires unique effect_id per task. allow_inflight boolean optional.
+Supply a nonempty `events` list with globally increasing integer `seq` values from 0 to 10¹², a nonempty `task` string and a `kind` of `start`, `cancel_request`, `cancel_ack`, `effect` or `finish`. Each `effect` needs a nonempty string `effect_id` unique within its task. In-flight tasks fail the check unless `allow_inflight` is `true`.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -138,11 +138,11 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Only observes committed effects in complete trustworthy logs. Effects before acknowledgement are not automatically rolled back. Acknowledgement is an explicit guarantee against subsequent commits in this declared protocol.
+This check relies on a complete, trustworthy commit log and a protocol that promises no further commits after acknowledgement. Earlier effects can persist. The checker performs no rollback.
 
 ## Related work
 
-Python's [asyncio cancellation](https://docs.python.org/3/library/asyncio-task.html) operates on coroutine control flow. This checker specifically tests the declared effect-commit boundary; cancelling a task alone does not establish that a remote side effect was rolled back.
+Python’s [asyncio cancellation](https://docs.python.org/3/library/asyncio-task.html) affects coroutine control flow. Cancelling a task alone cannot establish whether a remote write was rolled back.
 
 ## Development
 
